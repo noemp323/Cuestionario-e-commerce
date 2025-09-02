@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuestionario para E-commerce</title>
+    <style>
+        :root {
+            --primary: #3498db;
+            --secondary: #2c3e50;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #27ae60;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 1rem;
+            font-size: 2.5rem;
+        }
+        
+        .intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+        
+        .progress-container {
+            background-color: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .progress-bar {
+            height: 15px;
+            background-color: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 500;
+        }
+        
+        .form-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--light);
+        }
+        
+        .section-icon {
+            background-color: var(--primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-weight: bold;
+        }
+        
+        h2 {
+            color: var(--secondary);
+            font-size: 1.8rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        input[type="text"],
+        input[type="email"],
+        input[type="url"],
+        input[type="number"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border 0.3s ease;
+        }
+        
+        input:focus,
+        textarea:focus,
+        select:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+        
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .required::after {
+            content: " *";
+            color: var(--accent);
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-container {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+        
+        .btn-next {
+            background-color: var(--success);
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-col {
+            flex: 1;
+        }
+        
+        .file-upload {
+            border: 2px dashed #ddd;
+            border-radius: 6px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 1rem;
+            transition: border 0.3s ease;
+        }
+        
+        .file-upload:hover {
+            border-color: var(--primary);
+        }
+        
+        .file-upload p {
+            margin-bottom: 10px;
+            color: #666;
+        }
+        
+        .product-item {
+            background-color: var(--light);
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+        
+        .add-product {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .section-description {
+            margin-bottom: 1.5rem;
+            color: #666;
+            font-style: italic;
+        }
+        
+        @media (max-width: 768px) {
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Cuestionario para E-commerce</h1>
+            <p class="intro">Este cuestionario nos ayudará a recopilar toda la información necesaria para desarrollar tu tienda en línea. Por favor, completa cada sección con el mayor detalle posible.</p>
+        </header>
+        
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress" id="progress"></div>
+            </div>
+            <div class="progress-text">
+                <span>Progreso:</span>
+                <span id="progress-value">0%</span>
+            </div>
+        </div>
+        
+        <form id="ecommerce-questionnaire">
+            <!-- Sección 1: Información de la Empresa -->
+            <div class="form-section">
+                <div class="section-header">
+                    <div class="section-icon">1</div>
+                    <h2>Información de la Empresa</h2>
+                </div>
+                <p class="section-description">Datos básicos de identificación de tu empresa y negocio.</p>
+                
+                <div class="form-row">
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="company-name" class="required">Nombre de la empresa</label>
+                            <input type="text" id="company-name" name="company-name" required>
+                        </div>
+                    </div>
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="legal-name">Nombre legal (si es diferente)</label>
+                            <input type="text" id="legal-name" name="legal-name">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="company-history" class="required">Historia de la empresa</label>
+                    <textarea id="company-history" name="company-history" required></textarea>
+                    <small>Cuéntanos sobre los inicios de tu empresa, su misión y valores.</small>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="address" class="required">Dirección física</label>
+                            <textarea id="address" name="address" required></textarea>
+                        </div>
+                    </div>
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="phone" class="required">Teléfono de contacto</label>
+                            <input type="text" id="phone" name="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email" class="required">Email de contacto</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="social-media">Redes sociales</label>
+                    <input type="text" id="facebook" name="facebook" placeholder="Facebook">
+                    <input type="text" id="instagram" name="instagram" placeholder="Instagram" style="margin-top: 10px;">
+                    <input type="text" id="twitter" name="twitter" placeholder="Twitter/X" style="margin-top: 10px;">
+                </div>
+            </div>
+            
+            <!-- Sección 2: Identidad Visual -->
+            <div class="form-section">
+                <div class="section-header">
+                    <div class="section-icon">2</div>
+                    <h2>Identidad Visual</h2>
+                </div>
+                <p class="section-description">Elementos gráficos que representan a tu marca.</p>
+                
+                <div class="form-group">
+                    <label for="logo-upload" class="required">Logo de la empresa</label>
+                    <div class="file-upload">
+                        <p>Arrastra y suelta tu logo aquí o haz clic para seleccionar</p>
+                        <input type="file" id="logo-upload" name="logo-upload" accept="image/*" required>
+                    </div>
+                    <small>Formatos aceptados: JPG, PNG, SVG. Tamaño recomendado: 300x100 píxeles.</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="brand-colors" class="required">Colores de la marca</label>
+                    <div class="form-row">
+                        <div class="form-col">
+                            <input type="color" id="primary-color" name="primary-color" value="#3498db">
+                            <label for="primary-color">Color principal</label>
+                        </div>
+                        <div class="form-col">
+                            <input type="color" id="secondary-color" name="secondary-color" value="#2c3e50">
+                            <label for="secondary-color">Color secundario</label>
+                        </div>
+                        <div class="form-col">
+                            <input type="color" id="accent-color" name="accent-color" value="#e74c3c">
+                            <label for="accent-color">Color de acento</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="brand-fonts">Tipografía preferida</label>
+                    <select id="brand-fonts" name="brand-fonts">
+                        <option value="arial">Arial</option>
+                        <option value="helvetica">Helvetica</option>
+                        <option value="times">Times New Roman</option>
+                        <option value="georgia">Georgia</option>
+                        <option value="verdana">Verdana</option>
+                        <option value="opensans">Open Sans</option>
+                        <option value="roboto">Roboto</option>
+                        <option value="custom">Personalizada (especificar)</option>
+                    </select>
+                    <input type="text" id="custom-font" name="custom-font" placeholder="Nombre de la tipografía personalizada" style="margin-top: 10px; display: none;">
+                </div>
+            </div>
+            
+            <!-- Sección 3: Información de Productos -->
+            <div class="form-section">
+                <div class="section-header">
+                    <div class="section-icon">3</div>
+                    <h2>Información de Productos</h2>
+                </div>
+                <p class="section-description">Detalles sobre los productos que vendes.</p>
+                
+                <div id="products-container">
+                    <div class="product-item">
+                        <h3>Producto 1</h3>
+                        <div class="form-row">
+                            <div class="form-col">
+                                <div class="form-group">
+                                    <label class="required">Nombre del producto</label>
+                                    <input type="text" name="product-name[]" required>
+                                </div>
+                            </div>
+                            <div class="form-col">
+                                <div class="form-group">
+                                    <label class="required">Código/SKU</label>
+                                    <input type="text" name="product-sku[]" required>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="required">Descripción del producto</label>
+                            <textarea name="product-description[]" required></textarea>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-col">
+                                <div class="form-group">
+                                    <label class="required">Precio</label>
+                                    <input type="number" step="0.01" name="product-price[]" required>
+                                </div>
+                            </div>
+                            <div class="form-col">
+                                <div class="form-group">
+                                    <label>Precio anterior (si aplica descuento)</label>
+                                    <input type="number" step="0.01" name="product-old-price[]">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="required">Categoría</label>
+                            <input type="text" name="product-category[]" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Características principales</label>
+                            <textarea name="product-features[]" placeholder="Característica 1&#10;Característica 2&#10;Característica 3"></textarea>
+                            <small>Introduce cada característica en una línea separada</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="required">Imágenes del producto</label>
+                            <div class="file-upload">
+                                <p>Arrastra y suelta las imágenes del producto</p>
+                                <input type="file" name="product-images[]" multiple accept="image/*" required>
+                            </div>
+                            <small>Mínimo 1 imagen, máximo 6. Formatos: JPG, PNG.</small>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-col">
+                                <div class="form-group">
+                                    <label class="required">Stock disponible</label>
+                                    <input type="number" name="product-stock[]" required>
+                                </div>
+                            </div>
+                            <div class="form-col">
+                                <div class="form-group">
+                                    <label>Proveedor</label>
+                                    <input type="text" name="product-supplier[]">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Procedencia (país de origen)</label>
+                            <input type="text" name="product-origin[]">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="add-product">
+                    <button type="button" class="btn" id="add-product">+ Añadir otro producto</button>
+                </div>
+            </div>
+            
+            <!-- Sección 4: Información de Importación -->
+            <div class="form-section">
+                <div class="section-header">
+                    <div class="section-icon">4</div>
+                    <h2>Información de Importación</h2>
+                </div>
+                <p class="section-description">Datos específicos sobre el proceso de importación de tus productos.</p>
+                
+                <div class="form-group">
+                    <label for="import-process">Describe tu proceso de importación</label>
+                    <textarea id="import-process" name="import-process"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="import-countries">Principales países de origen de tus productos</label>
+                    <input type="text" id="import-countries" name="import-countries" placeholder="Ej: China, Estados Unidos, Alemania">
+                </div>
+                
+                <div class="form-group">
+                    <label for="import-time">Tiempo promedio desde el pedido hasta la recepción de mercancía</label>
+                    <input type="text" id="import-time" name="import-time" placeholder="Ej: 30-45 días">
+                </div>
+                
+                <div class="form-group">
+                    <label for="import-documents">Documentación requerida para la importación</label>
+                    <textarea id="import-documents" name="import-documents" placeholder="Ej: Certificados de calidad, permisos sanitarios, etc."></textarea>
+                </div>
+            </div>
+            
+            <!-- Sección 5: Información Comercial -->
+            <div class="form-section">
+                <div class="section-header">
+                    <div class="section-icon">5</div>
+                    <h2>Información Comercial</h2>
+                </div>
+                <p class="section-description">Datos sobre políticas comerciales, envíos y facturación.</p>
+                
+                <div class="form-group">
+                    <label for="payment-methods" class="required">Métodos de pago aceptados</label>
+                    <div>
+                        <input type="checkbox" id="credit-card" name="payment-methods" value="credit-card">
+                        <label for="credit-card" style="display: inline;">Tarjeta de crédito/débito</label>
+                    </div>
+                    <div>
+                        <input type="checkbox" id="paypal" name="payment-methods" value="paypal">
+                        <label for="paypal" style="display: inline;">PayPal</label>
+                    </div>
+                    <div>
+                        <input type="checkbox" id="bank-transfer" name="payment-methods" value="bank-transfer">
+                        <label for="bank-transfer" style="display: inline;">Transferencia bancaria</label>
+                    </div>
+                    <div>
+                        <input type="checkbox" id="cash-on-delivery" name="payment-methods" value cash-on-delivery">
+                        <label for="cash-on-delivery" style="display: inline;">Contraentrega</label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="shipping-methods" class="required">Métodos de envío</label>
+                    <textarea id="shipping-methods" name="shipping-methods" required></textarea>
+                    <small>Describe las opciones de envío que ofreces (estándar, express, etc.) y sus costos.</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="return-policy" class="required">Política de devoluciones</label>
+                    <textarea id="return-policy" name="return-policy" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="warranty-policy">Política de garantía</label>
+                    <textarea id="warranty-policy" name="warranty-policy"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="tax-info" class="required">Información fiscal (IVA, etc.)</label>
+                    <input type="text" id="tax-info" name="tax-info" required>
+                </div>
+            </div>
+            
+            <div class="btn-container">
+                <button type="button" class="btn" id="prev-btn" style="display: none;">Anterior</button>
+                <button type="button" class="btn btn-next" id="next-btn">Siguiente</button>
+                <button type="submit" class="btn" id="submit-btn" style="display: none;">Enviar Cuestionario</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('ecommerce-questionnaire');
+            const sections = document.querySelectorAll('.form-section');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const submitBtn = document.getElementById('submit-btn');
+            const progress = document.getElementById('progress');
+            const progressValue = document.getElementById('progress-value');
+            const addProductBtn = document.getElementById('add-product');
+            const productsContainer = document.getElementById('products-container');
+            const brandFonts = document.getElementById('brand-fonts');
+            const customFont = document.getElementById('custom-font');
+            
+            let currentSection = 0;
+            
+            // Mostrar/ocultar campo de tipografía personalizada
+            brandFonts.addEventListener('change', function() {
+                customFont.style.display = this.value === 'custom' ? 'block' : 'none';
+            });
+            
+            // Añadir nuevo producto
+            addProductBtn.addEventListener('click', function() {
+                const productCount = document.querySelectorAll('.product-item').length + 1;
+                const newProduct = document.createElement('div');
+                newProduct.className = 'product-item';
+                newProduct.innerHTML = `
+                    <h3>Producto ${productCount}</h3>
+                    <div class="form-row">
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label class="required">Nombre del producto</label>
+                                <input type="text" name="product-name[]" required>
+                            </div>
+                        </div>
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label class="required">Código/SKU</label>
+                                <input type="text" name="product-sku[]" required>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="required">Descripción del producto</label>
+                        <textarea name="product-description[]" required></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label class="required">Precio</label>
+                                <input type="number" step="0.01" name="product-price[]" required>
+                            </div>
+                        </div>
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label>Precio anterior (si aplica descuento)</label>
+                                <input type="number" step="0.01" name="product-old-price[]">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="required">Categoría</label>
+                        <input type="text" name="product-category[]" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Características principales</label>
+                        <textarea name="product-features[]" placeholder="Característica 1&#10;Característica 2&#10;Característica 3"></textarea>
+                        <small>Introduce cada característica en una línea separada</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="required">Imágenes del producto</label>
+                        <div class="file-upload">
+                            <p>Arrastra y suelta las imágenes del producto</p>
+                            <input type="file" name="product-images[]" multiple accept="image/*" required>
+                        </div>
+                        <small>Mínimo 1 imagen, máximo 6. Formatos: JPG, PNG.</small>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label class="required">Stock disponible</label>
+                                <input type="number" name="product-stock[]" required>
+                            </div>
+                        </div>
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label>Proveedor</label>
+                                <input type="text" name="product-supplier[]">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Procedencia (país de origen)</label>
+                        <input type="text" name="product-origin[]">
+                    </div>
+                `;
+                productsContainer.appendChild(newProduct);
+            });
+            
+            // Mostrar sección actual
+            function showSection(index) {
+                sections.forEach((section, i) => {
+                    section.style.display = i === index ? 'block' : 'none';
+                });
+                
+                // Actualizar botones
+                prevBtn.style.display = index === 0 ? 'none' : 'block';
+                nextBtn.style.display = index === sections.length - 1 ? 'none' : 'block';
+                submitBtn.style.display = index === sections.length - 1 ? 'block' : 'none';
+                
+                // Actualizar barra de progreso
+                const progressPercentage = ((index + 1) / sections.length) * 100;
+                progress.style.width = `${progressPercentage}%`;
+                progressValue.textContent = `${Math.round(progressPercentage)}%`;
+            }
+            
+            // Navegar a la siguiente sección
+            nextBtn.addEventListener('click', function() {
+                // Validar campos requeridos en la sección actual
+                const currentFields = sections[currentSection].querySelectorAll('[required]');
+                let valid = true;
+                
+                currentFields.forEach(field => {
+                    if (!field.value) {
+                        valid = false;
+                        field.style.borderColor = 'red';
+                    } else {
+                        field.style.borderColor = '';
+                    }
+                });
+                
+                if (valid) {
+                    currentSection++;
+                    showSection(currentSection);
+                } else {
+                    alert('Por favor, completa todos los campos requeridos antes de continuar.');
+                }
+            });
+            
+            // Navegar a la sección anterior
+            prevBtn.addEventListener('click', function() {
+                currentSection--;
+                showSection(currentSection);
+            });
+            
+            // Enviar formulario
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('¡Cuestionario completado con éxito! La información ha sido guardada.');
+                // Aquí iría el código para enviar los datos al servidor
+            });
+            
+            // Inicializar
+            showSection(currentSection);
+        });
+    </script>
+</body>
+</html>
